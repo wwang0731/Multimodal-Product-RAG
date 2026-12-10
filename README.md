@@ -44,7 +44,7 @@ The comparison works because the retriever splits "Compare A with B" into two su
 ## Architecture
 
 ```mermaid
-flowchart TB
+flowchart LR
     subgraph OFF["Offline indexing (once)"]
         direction TB
         CSV[("Amazon Product Dataset 2020<br/>10,002 products")] --> CLEAN["Clean + build two texts<br/>retrieval_text (≤ 77 tokens)<br/>generation_context (markdown)"]
@@ -64,9 +64,7 @@ flowchart TB
         PROMPT --> LLM["Llama 3 via Groq"]
         LLM --> UI["Streamlit: answer + product images"]
     end
-    FT -.-> FUSE
-    FI -.-> FUSE
-    BM -.-> FUSE
+    OFF == "indexes loaded at app start" ==> ON
 ```
 
 Two loops. **Offline**, each product gets two text fields: a short `retrieval_text` that fits CLIP's 77-token limit and a long `generation_context` (markdown with price, specs and bullets) for the LLM. Both texts and the main image are embedded with CLIP-ViT-B/32 and stored in FAISS. **Online**, a text query searches both the text and the image index (cross-modal), a photo searches the image index, and BM25 runs alongside. Scores are min-max normalised and fused, the top-K listings become the context, and the system prompt tells the model to answer only from that context.
