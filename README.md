@@ -44,29 +44,29 @@ The comparison works because the retriever splits "Compare A with B" into two su
 ## Architecture
 
 ```mermaid
-flowchart LR
-    subgraph OFF[Offline indexing]
-        CSV[(Amazon Product<br/>Dataset 2020<br/>10,002 rows)] --> CLEAN[Clean + build text<br/>retrieval_text ≤ 77 tokens<br/>generation_context markdown]
-        CSV --> IMG[Download main image<br/>9,975 JPGs]
-        CLEAN --> CT[CLIP text encoder]
-        IMG --> CI[CLIP image encoder]
-        CT --> FT[(FAISS text index<br/>9,975 × 512)]
-        CI --> FI[(FAISS image index<br/>9,975 × 512)]
-        CLEAN --> BM[(BM25 index<br/>name + brand + retrieval_text)]
+flowchart TB
+    subgraph OFF["Offline indexing (once)"]
+        direction TB
+        CSV[("Amazon Product Dataset 2020<br/>10,002 products")] --> CLEAN["Clean + build two texts<br/>retrieval_text (≤ 77 tokens)<br/>generation_context (markdown)"]
+        CSV --> IMG["Download main images<br/>9,975 JPGs"]
+        CLEAN --> CLIPT["CLIP text encoder"]
+        IMG --> CLIPI["CLIP image encoder"]
+        CLIPT --> FT[("FAISS text index<br/>9,975 × 512")]
+        CLIPI --> FI[("FAISS image index<br/>9,975 × 512")]
+        CLEAN --> BM[("BM25 index<br/>name + brand + text")]
     end
-    subgraph ON[Online query]
-        U[User: text and/or photo] --> ENC[CLIP encode query]
-        U --> SPLIT[Comparison router<br/>'A vs B' → 2 sub-queries]
-        ENC --> FUSE[Score fusion<br/>w_text 0.5 · w_image 0.5 · w_bm25 0.4]
-        SPLIT --> FUSE
-        FT --> FUSE
-        FI --> FUSE
-        BM --> FUSE
-        FUSE --> TOPK[Top-K products]
-        TOPK --> PROMPT[Grounded prompt<br/>zero / few / multi-shot]
-        PROMPT --> LLM[Llama 3 via Groq]
-        LLM --> UI[Streamlit: answer +<br/>product images + debug panel]
+    subgraph ON["Online query (per question)"]
+        direction TB
+        U["User: text and/or photo"] --> ROUTE["Comparison router<br/>'A vs B' → 2 sub-queries"]
+        ROUTE --> ENC["CLIP encode query"]
+        ENC --> FUSE["Score fusion<br/>text 0.5 · image 0.5 · BM25 0.4"]
+        FUSE --> PROMPT["Top-K listings → grounded prompt<br/>zero / few / multi-shot"]
+        PROMPT --> LLM["Llama 3 via Groq"]
+        LLM --> UI["Streamlit: answer + product images"]
     end
+    FT -.-> FUSE
+    FI -.-> FUSE
+    BM -.-> FUSE
 ```
 
 Two loops. **Offline**, each product gets two text fields: a short `retrieval_text` that fits CLIP's 77-token limit and a long `generation_context` (markdown with price, specs and bullets) for the LLM. Both texts and the main image are embedded with CLIP-ViT-B/32 and stored in FAISS. **Online**, a text query searches both the text and the image index (cross-modal), a photo searches the image index, and BM25 runs alongside. Scores are min-max normalised and fused, the top-K listings become the context, and the system prompt tells the model to answer only from that context.
