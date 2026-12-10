@@ -45,7 +45,7 @@ The comparison works because the retriever splits "Compare A with B" into two su
 
 ```mermaid
 flowchart LR
-    subgraph OFF["Offline indexing (once)"]
+    subgraph OFF["Offline indexing (run once)"]
         direction TB
         CSV[("Amazon Product Dataset 2020<br/>10,002 products")] --> CLEAN["Clean + build two texts<br/>retrieval_text (≤ 77 tokens)<br/>generation_context (markdown)"]
         CSV --> IMG["Download main images<br/>9,975 JPGs"]
@@ -55,7 +55,7 @@ flowchart LR
         CLIPI --> FI[("FAISS image index<br/>9,975 × 512")]
         CLEAN --> BM[("BM25 index<br/>name + brand + text")]
     end
-    subgraph ON["Online query (per question)"]
+    subgraph ON["Online query"]
         direction TB
         U["User: text and/or photo"] --> ROUTE["Comparison router<br/>'A vs B' → 2 sub-queries"]
         ROUTE --> ENC["CLIP encode query"]
