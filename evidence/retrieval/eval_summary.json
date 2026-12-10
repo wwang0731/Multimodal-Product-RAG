@@ -1,0 +1,43 @@
+{
+  "n_products": 9975,
+  "embedding_dim": 512,
+  "n_test_queries": 9975,
+  "n_known_category_queries": 9148,
+  "n_unknown_category_queries": 827,
+  "text_to_image": {
+    "strict_recall@1": 0.35959899749373436,
+    "category_hit@1_known_only": 0.8294709226060341,
+    "nonself_category_hit@1_on_strict_misses": 0.7364419665484034,
+    "strict_recall@5": 0.6044110275689223,
+    "category_hit@5_known_only": 0.9758417140358548,
+    "nonself_category_hit@5_on_strict_misses": 0.9399619668568324,
+    "strict_recall@10": 0.6959398496240602,
+    "category_hit@10_known_only": 0.9892872759073021,
+    "nonself_category_hit@10_on_strict_misses": 0.9655536028119508
+  },
+  "image_to_text": {
+    "strict_recall@1": 0.4076190476190476,
+    "category_hit@1_known_only": 0.8395277656318321,
+    "nonself_category_hit@1_on_strict_misses": 0.7283493708364175,
+    "strict_recall@5": 0.6518295739348371,
+    "category_hit@5_known_only": 0.964801049409707,
+    "nonself_category_hit@5_on_strict_misses": 0.8989010989010989,
+    "strict_recall@10": 0.7409523809523809,
+    "category_hit@10_known_only": 0.980214254481854,
+    "nonself_category_hit@10_on_strict_misses": 0.9235318969159273
+  },
+  "category_reporting": {
+    "macro_strict_recall@10_text_to_image": 0.710578281763243,
+    "macro_category_hit@10_text_to_image": 0.8612917309971573,
+    "random_category_hit_baselines": {
+      "1": 0.4972246532378167,
+      "5": 0.7839526557261439,
+      "10": 0.8315044909417307
+    }
+  },
+  "similarity_gap": {
+    "matched_mean": 0.3408166766166687,
+    "random_mean": 0.17154964804649353,
+    "delta": 0.16926702857017517
+  }
+}

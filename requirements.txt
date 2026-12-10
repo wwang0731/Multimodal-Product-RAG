@@ -1,0 +1,27 @@
+# Phase 6 — Streamlit multimodal RAG app
+# Pin versions that we know work on Python 3.10-3.12.
+
+streamlit==1.39.0
+python-dotenv==1.0.1
+
+# Numerics — NumPy <2 is required by faiss-cpu 1.8.0 wheels.
+numpy<2
+pandas==2.2.2
+
+# Vector + sparse retrieval
+faiss-cpu==1.8.0
+rank-bm25==0.2.2
+
+# CLIP + image handling
+torch==2.2.2
+torchvision==0.17.2
+transformers==4.44.2
+Pillow==10.4.0
+
+# LLM
+groq==0.13.0
+
+# Scripts and figures (scripts/download_images.py, scripts/make_readme_figs.py)
+requests
+tqdm
+matplotlib

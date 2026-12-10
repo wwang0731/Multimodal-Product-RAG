@@ -1,0 +1,8 @@
+type,n,recall_at_1,recall_at_5,recall_at_10,fact_recall
+text_factual,65,69.2,83.1,86.2,39.4
+image_retrieval,25,68.0,80.0,80.0,54.0
+text_unanswerable,7,,,,
+text_comparison,6,66.7,100.0,100.0,59.7
+image_attribute,4,75.0,100.0,100.0,41.7
+image_identification,3,66.7,100.0,100.0,85.0
+image_usage,3,100.0,100.0,100.0,11.1

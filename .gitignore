@@ -1,0 +1,33 @@
+# secrets: never commit
+.env
+*.env
+!.env.example
+.streamlit/secrets.toml
+
+# data: embeddings, FAISS indexes, CSVs and product images are rebuilt from the notebooks (see README)
+data/
+app/data/
+*.npy
+*.index
+*.faiss
+*.zip
+amazon_product_dataset_2020.csv
+products_clean.csv
+products_final.csv
+embeddings_meta.csv
+image_download_log.csv
+qa_eval_pairs.json
+images/
+
+# python / env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.hf_cache/
+
+# os / editors
+.DS_Store
+.vscode/
+.idea/
